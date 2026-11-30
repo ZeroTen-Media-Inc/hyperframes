@@ -26,6 +26,21 @@ Make any video by asking for it; the `/hyperframes` skill carries the contract a
 
 Read [TRIAGE.md](TRIAGE.md) before classifying issues, advertising contribution work, or triaging PRs. Check current source and overlapping PRs; keep difficulty, readiness, and ownership separate. Apply changes only within the task's authorization and verify the resulting GitHub state.
 
+## Big features: a plan first
+
+A big feature is new behaviour that touches several packages, adds a CLI command, flag, runtime API, block family or Studio panel, or changes what existing compositions render. Bug fixes, docs, copy, a single new registry block and small changes skip this.
+
+Before writing a big feature's code, publish its plan as an artifact (a private claude.ai page, made with the Artifact tool) and send the person the link. An agent without that tool writes the same page as one self-contained HTML file and shares it. The plan shows:
+
+- the goal and what changes for someone making a video;
+- pictures: a diagram of the flow or the architecture, and a mock-up or still of any new UI or visual;
+- the stages in order, each small enough for one PR: what it changes and how it's checked;
+- risks, open questions, and what's left out.
+
+Then stop and wait for the person's explicit yes to that plan. When they comment or change the request, update the artifact at the same link and wait again.
+
+Once the plan is approved, build it without asking again: stage by stage, a PR per stage against `main` of `ZeroTen-Media-Inc/hyperframes` (never upstream `heygen-com/hyperframes`) with the plan's link in its description. Run the checks its change needs before pushing (build, tests, lint and format, `hyperframes lint` and `check` for compositions), mark it ready, fix whatever CI finds, and squash-merge it yourself once CI is green, without waiting for a review. Mark the stages done in the artifact as they merge. If the work has to leave the plan (a new stage, another approach, a bigger scope), update the artifact and wait for a new yes. An approved plan doesn't cover a release (a `promptwise-v*` tag) or a PR upstream.
+
 ## Build & Test
 
 ```bash
